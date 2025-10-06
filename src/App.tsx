@@ -1,5 +1,11 @@
+import { Timer } from '@/components/Timer'
+
 function App() {
-    return <div></div>
+  return (
+    <div className="min-h-screen bg-background">
+      <Timer />
+    </div>
+  )
 }
 
 export default App
