@@ -5,7 +5,7 @@ import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Slider } from '@/components/ui/slider'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+
 import { Badge } from '@/components/ui/badge'
 import { Play, Pause, ArrowCounterClockwise, SpeakerHigh, SpeakerX, Clock } from '@phosphor-icons/react'
 import { createConfetti } from '@/lib/confetti'
@@ -27,12 +27,7 @@ const PRESET_TIMES = [
   { label: '20分', minutes: 20 }
 ]
 
-const SOUND_OPTIONS = [
-  { id: 'chime', name: 'チャイム' },
-  { id: 'applause', name: '拍手' },
-  { id: 'fanfare', name: 'ファンファーレ' },
-  { id: 'ding', name: 'ベル' }
-]
+
 
 export function Timer() {
   const [timerState, setTimerState] = useState<TimerState>({
@@ -46,7 +41,6 @@ export function Timer() {
   const [customSeconds, setCustomSeconds] = useState(0)
   const [volume, setVolume] = useKV<number[]>('timer-volume', [70])
   const [isMuted, setIsMuted] = useKV<boolean>('timer-muted', false)
-  const [selectedSound, setSelectedSound] = useKV<string>('timer-sound', 'chime')
   const [soundManager] = useState(() => new SoundManager())
 
   const formatTime = (seconds: number) => {
@@ -99,12 +93,12 @@ export function Timer() {
   const handleTimerComplete = useCallback(() => {
     setTimerState(prev => ({ ...prev, isRunning: false, isCompleted: true }))
     
-    if (!isMuted && selectedSound && volume && volume.length > 0) {
-      soundManager.playSound(selectedSound, volume[0] / 100)
+    if (!isMuted && volume && volume.length > 0) {
+      soundManager.playSound(volume[0] / 100)
     }
     
     createConfetti()
-  }, [isMuted, selectedSound, volume, soundManager])
+  }, [isMuted, volume, soundManager])
 
   useEffect(() => {
     let interval: NodeJS.Timeout
@@ -262,22 +256,6 @@ export function Timer() {
         <h3 className="font-semibold">音の設定</h3>
         
         <div className="space-y-4">
-          <div>
-            <Label>完了音の種類</Label>
-            <Select value={selectedSound || 'chime'} onValueChange={(value) => setSelectedSound(value)}>
-              <SelectTrigger>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {SOUND_OPTIONS.map((sound) => (
-                  <SelectItem key={sound.id} value={sound.id}>
-                    {sound.name}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <Label>音量</Label>
@@ -302,8 +280,8 @@ export function Timer() {
             variant="outline"
             size="sm"
             onClick={() => {
-              if (!isMuted && selectedSound && volume && volume.length > 0) {
-                soundManager.playSound(selectedSound, volume[0] / 100)
+              if (!isMuted && volume && volume.length > 0) {
+                soundManager.playSound(volume[0] / 100)
               }
             }}
             disabled={isMuted}
