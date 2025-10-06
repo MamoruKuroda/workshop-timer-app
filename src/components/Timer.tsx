@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react'
+import React, { useState, useEffect, useCallback } from 'react'
 import { useKV } from '@github/spark/hooks'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -264,7 +264,7 @@ export function Timer() {
         <div className="space-y-4">
           <div>
             <Label>完了音の種類</Label>
-            <Select value={selectedSound || 'chime'} onValueChange={setSelectedSound}>
+            <Select value={selectedSound || 'chime'} onValueChange={(value) => setSelectedSound(value)}>
               <SelectTrigger>
                 <SelectValue />
               </SelectTrigger>
@@ -291,7 +291,7 @@ export function Timer() {
             </div>
             <Slider
               value={volume || [70]}
-              onValueChange={setVolume}
+              onValueChange={(value) => setVolume(value)}
               max={100}
               step={5}
               disabled={isMuted}
